@@ -2,9 +2,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.mycompany.heliosdesktop.Runnables;
+package com.lemondev.heliosdesktop.Runnables;
 
-import static com.mycompany.heliosdesktop.HeliosDesktop.timeLabel;
+import static com.lemondev.heliosdesktop.HeliosDesktop.timeLabel;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 

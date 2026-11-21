@@ -1,8 +1,8 @@
 
-package com.mycompany.heliosdesktop;
+package com.lemondev.heliosdesktop;
 
 import com.formdev.flatlaf.intellijthemes.FlatCarbonIJTheme;
-import com.mycompany.heliosdesktop.Runnables.ClockRunnable;
+import com.lemondev.heliosdesktop.Runnables.ClockRunnable;
 import java.awt.Image;
 import java.io.File;
 import java.io.IOException;
