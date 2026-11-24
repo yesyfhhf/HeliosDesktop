@@ -4,18 +4,15 @@ package com.lemondev.heliosdesktop;
 import com.lemondev.heliosdesktop.Pages.CodeEditor;
 import com.formdev.flatlaf.intellijthemes.FlatCarbonIJTheme;
 import com.lemondev.heliosdesktop.Pages.CommandPallete;
+import com.lemondev.heliosdesktop.Pages.SystemInfoPage;
 import com.lemondev.heliosdesktop.Runnables.CPURunnable;
 import com.lemondev.heliosdesktop.Runnables.ClockRunnable;
 import com.lemondev.heliosdesktop.Runnables.MemoryRunnable;
 import java.awt.Image;
-import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import javax.imageio.ImageIO;
 import java.time.LocalTime;
-import java.time.format.DateTimeFormatter;
-import java.lang.management.*;
-import oshi.*;
 
 public class HeliosDesktop extends javax.swing.JFrame {
     
@@ -88,6 +85,7 @@ public class HeliosDesktop extends javax.swing.JFrame {
         pagesMenu = new javax.swing.JMenu();
         codeEditor = new javax.swing.JMenuItem();
         commandPallete = new javax.swing.JMenuItem();
+        systemInfo = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -213,6 +211,10 @@ public class HeliosDesktop extends javax.swing.JFrame {
         commandPallete.addActionListener(this::commandPalleteActionPerformed);
         pagesMenu.add(commandPallete);
 
+        systemInfo.setText("System Information");
+        systemInfo.addActionListener(this::systemInfoActionPerformed);
+        pagesMenu.add(systemInfo);
+
         menuBar.add(pagesMenu);
 
         setJMenuBar(menuBar);
@@ -254,6 +256,10 @@ public class HeliosDesktop extends javax.swing.JFrame {
         new CommandPallete().setVisible(true);
     }//GEN-LAST:event_commandPalleteActionPerformed
 
+    private void systemInfoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_systemInfoActionPerformed
+        new SystemInfoPage().setVisible(true);
+    }//GEN-LAST:event_systemInfoActionPerformed
+
     public static void main(String args[]) {
         
         FlatCarbonIJTheme.setup();
@@ -278,6 +284,7 @@ public class HeliosDesktop extends javax.swing.JFrame {
     public static javax.swing.JLabel memoryLabel;
     private javax.swing.JMenuBar menuBar;
     private javax.swing.JMenu pagesMenu;
+    private javax.swing.JMenuItem systemInfo;
     public static javax.swing.JLabel timeLabel1;
     private javax.swing.JMenu toolMenu;
     private javax.swing.JMenu viewMenu;
