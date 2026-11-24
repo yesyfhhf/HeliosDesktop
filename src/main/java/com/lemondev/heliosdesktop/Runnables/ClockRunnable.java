@@ -4,7 +4,7 @@
  */
 package com.lemondev.heliosdesktop.Runnables;
 
-import static com.lemondev.heliosdesktop.HeliosDesktop.timeLabel;
+import static com.lemondev.heliosdesktop.HeliosDesktop.timeLabel1;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
@@ -21,7 +21,7 @@ public class ClockRunnable implements Runnable {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("hh:mm");
         String timeString = now.format(formatter);
         
-        timeLabel.setText(timeString);
+        timeLabel1.setText(timeString);
        }
     }
     
