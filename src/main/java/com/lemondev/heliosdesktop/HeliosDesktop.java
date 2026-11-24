@@ -1,7 +1,9 @@
 
 package com.lemondev.heliosdesktop;
 
+import com.lemondev.heliosdesktop.Pages.CodeEditor;
 import com.formdev.flatlaf.intellijthemes.FlatCarbonIJTheme;
+import com.lemondev.heliosdesktop.Pages.CommandPallete;
 import com.lemondev.heliosdesktop.Runnables.ClockRunnable;
 import java.awt.Image;
 import java.io.File;
@@ -62,6 +64,7 @@ public class HeliosDesktop extends javax.swing.JFrame {
         viewMenu = new javax.swing.JMenu();
         pagesMenu = new javax.swing.JMenu();
         codeEditor = new javax.swing.JMenuItem();
+        commandPallete = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -108,6 +111,10 @@ public class HeliosDesktop extends javax.swing.JFrame {
         codeEditor.addActionListener(this::codeEditorActionPerformed);
         pagesMenu.add(codeEditor);
 
+        commandPallete.setText("Command Pallete");
+        commandPallete.addActionListener(this::commandPalleteActionPerformed);
+        pagesMenu.add(commandPallete);
+
         menuBar.add(pagesMenu);
 
         setJMenuBar(menuBar);
@@ -140,6 +147,10 @@ public class HeliosDesktop extends javax.swing.JFrame {
         new CodeEditor().setVisible(true);
     }//GEN-LAST:event_codeEditorActionPerformed
 
+    private void commandPalleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_commandPalleteActionPerformed
+        new CommandPallete().setVisible(true);
+    }//GEN-LAST:event_commandPalleteActionPerformed
+
     public static void main(String args[]) {
         
         FlatCarbonIJTheme.setup();
@@ -152,6 +163,7 @@ public class HeliosDesktop extends javax.swing.JFrame {
     private se.alipsa.datepicker.CalendarPanel calendarPanel1;
     private javax.swing.JPanel clockPanel;
     private javax.swing.JMenuItem codeEditor;
+    private javax.swing.JMenuItem commandPallete;
     private javax.swing.JMenu editMenu;
     private javax.swing.JMenu fileMenu;
     private javax.swing.JMenuBar menuBar;
