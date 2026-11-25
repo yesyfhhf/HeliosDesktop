@@ -3,16 +3,22 @@ package com.lemondev.heliosdesktop;
 
 import com.lemondev.heliosdesktop.Pages.CodeEditor;
 import com.formdev.flatlaf.intellijthemes.FlatCarbonIJTheme;
+import com.lemondev.heliosdesktop.Objects.ToDoListItem;
 import com.lemondev.heliosdesktop.Pages.CommandPallete;
 import com.lemondev.heliosdesktop.Pages.SystemInfoPage;
+import com.lemondev.heliosdesktop.PopupPages.AddToDoItemPopup;
 import com.lemondev.heliosdesktop.Runnables.CPURunnable;
 import com.lemondev.heliosdesktop.Runnables.ClockRunnable;
 import com.lemondev.heliosdesktop.Runnables.MemoryRunnable;
+import com.lemondev.heliosdesktop.Services.ToDoListManager;
 import java.awt.Image;
 import java.io.IOException;
 import java.io.InputStream;
 import javax.imageio.ImageIO;
 import java.time.LocalTime;
+import java.util.ArrayList;
+import javax.swing.DefaultListModel;
+import javax.swing.ListModel;
 
 public class HeliosDesktop extends javax.swing.JFrame {
     
@@ -20,9 +26,15 @@ public class HeliosDesktop extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(HeliosDesktop.class.getName());
     
     private static LocalTime currentTime = LocalTime.now();
+    
+    public static ArrayList<ToDoListItem> toDoItems = new ArrayList<>();
+    
+    public static DefaultListModel<ToDoListItem> model = new DefaultListModel<>();
+    
+    public ToDoListManager todomanage = new ToDoListManager();
 
 
-    public HeliosDesktop() {
+    public HeliosDesktop() throws IOException {
         initComponents();
         
         ClockRunnable clockRunny = new ClockRunnable();
@@ -36,13 +48,27 @@ public class HeliosDesktop extends javax.swing.JFrame {
         MemoryRunnable memoryRunny = new MemoryRunnable();
         Thread ramThread = new Thread(memoryRunny);
         ramThread.start();
-
+        
+        toDoItems = todomanage.load();
+        
         try {
-            initComponents();
-
+            model.clear();
             
-            
+            for (ToDoListItem item : toDoItems)  {
+  
+              model.addElement(item);
+            }
 
+            toDoListItem.setModel(model);
+            calendarPanel1.setPreferredSize(new java.awt.Dimension(262, 197));
+            jScrollPane1.setPreferredSize(new java.awt.Dimension(258, 130));
+
+            getContentPane().revalidate();
+            getContentPane().repaint();calendarPanel1.setPreferredSize(new java.awt.Dimension(262, 197));
+            jScrollPane1.setPreferredSize(new java.awt.Dimension(258, 130));
+
+            getContentPane().revalidate();
+            getContentPane().repaint();
             
         try (InputStream is = getClass().getResourceAsStream("/icon.png")) {
             if (is != null) {
@@ -56,10 +82,6 @@ public class HeliosDesktop extends javax.swing.JFrame {
             System.getLogger(HeliosDesktop.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
         
-
-
-
-
     }
     
 
@@ -77,8 +99,15 @@ public class HeliosDesktop extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         memoryLabel = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        toDoListItem = new javax.swing.JList<>();
+        jLabel3 = new javax.swing.JLabel();
         menuBar = new javax.swing.JMenuBar();
         fileMenu = new javax.swing.JMenu();
+        newMenu = new javax.swing.JMenu();
+        toDoListMenuItem = new javax.swing.JMenuItem();
+        saveMenu = new javax.swing.JMenu();
+        saveMenuItem1 = new javax.swing.JMenuItem();
         editMenu = new javax.swing.JMenu();
         toolMenu = new javax.swing.JMenu();
         viewMenu = new javax.swing.JMenu();
@@ -189,7 +218,31 @@ public class HeliosDesktop extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
+        toDoListItem.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(2, 99, 84), 1, true));
+        toDoListItem.setFont(toDoListItem.getFont().deriveFont(toDoListItem.getFont().getSize()+1f));
+        jScrollPane1.setViewportView(toDoListItem);
+
+        jLabel3.setText("To Do List");
+
         fileMenu.setText("File");
+
+        newMenu.setText("New");
+
+        toDoListMenuItem.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_N, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        toDoListMenuItem.setText("To do List Item");
+        toDoListMenuItem.addActionListener(this::toDoListMenuItemActionPerformed);
+        newMenu.add(toDoListMenuItem);
+
+        fileMenu.add(newMenu);
+
+        saveMenu.setText("Save");
+
+        saveMenuItem1.setText("Save To Do List");
+        saveMenuItem1.addActionListener(this::saveMenuItem1ActionPerformed);
+        saveMenu.add(saveMenuItem1);
+
+        fileMenu.add(saveMenu);
+
         menuBar.add(fileMenu);
 
         editMenu.setText("Edit");
@@ -228,8 +281,11 @@ public class HeliosDesktop extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(clockPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 424, Short.MAX_VALUE)
-                .addComponent(calendarPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 225, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 391, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jScrollPane1)
+                    .addComponent(jLabel3)
+                    .addComponent(calendarPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
@@ -241,8 +297,13 @@ public class HeliosDesktop extends javax.swing.JFrame {
                         .addComponent(clockPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(calendarPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 197, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(274, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(calendarPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 197, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jLabel3)
+                        .addGap(2, 2, 2)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(168, Short.MAX_VALUE))
         );
 
         pack();
@@ -260,13 +321,34 @@ public class HeliosDesktop extends javax.swing.JFrame {
         new SystemInfoPage().setVisible(true);
     }//GEN-LAST:event_systemInfoActionPerformed
 
+    private void toDoListMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_toDoListMenuItemActionPerformed
+        new AddToDoItemPopup().setVisible(true);
+    }//GEN-LAST:event_toDoListMenuItemActionPerformed
+
+    private void saveMenuItem1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveMenuItem1ActionPerformed
+        todomanage.save();
+    }//GEN-LAST:event_saveMenuItem1ActionPerformed
+
+    public static void addItemToList() {       
+        ToDoListItem latestItem = toDoItems.get(toDoItems.size() - 1);
+        model.addElement(latestItem);
+    }
+    
+    
     public static void main(String args[]) {
         
         FlatCarbonIJTheme.setup();
         
-        java.awt.EventQueue.invokeLater(() -> new HeliosDesktop().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> {
+            try {
+                new HeliosDesktop().setVisible(true);
+            } catch (IOException ex) {
+                System.getLogger(HeliosDesktop.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+            }
+        });
         
     }
+    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private se.alipsa.datepicker.CalendarPanel calendarPanel1;
@@ -277,15 +359,22 @@ public class HeliosDesktop extends javax.swing.JFrame {
     private javax.swing.JMenu fileMenu;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
+    private javax.swing.JScrollPane jScrollPane1;
     public static javax.swing.JLabel loadLabel1;
     public static javax.swing.JLabel memoryLabel;
     private javax.swing.JMenuBar menuBar;
+    private javax.swing.JMenu newMenu;
     private javax.swing.JMenu pagesMenu;
+    private javax.swing.JMenu saveMenu;
+    private javax.swing.JMenuItem saveMenuItem1;
     private javax.swing.JMenuItem systemInfo;
     public static javax.swing.JLabel timeLabel1;
+    public static javax.swing.JList<ToDoListItem> toDoListItem;
+    private javax.swing.JMenuItem toDoListMenuItem;
     private javax.swing.JMenu toolMenu;
     private javax.swing.JMenu viewMenu;
     // End of variables declaration//GEN-END:variables

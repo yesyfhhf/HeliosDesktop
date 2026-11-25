@@ -19,6 +19,12 @@ public class ServicesCPURun implements Runnable {
             
             cpuPercentText.setText((int) cpuPercentage + "%");
             cpuPercentBar.setValue((int) cpuPercentage);
+            
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException ex) {
+                System.getLogger(ServicesCPURun.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+            }
         }
     }
     
