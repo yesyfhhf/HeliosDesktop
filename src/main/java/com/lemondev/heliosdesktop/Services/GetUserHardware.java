@@ -5,7 +5,7 @@ import oshi.SystemInfo;
 import oshi.hardware.CentralProcessor;
 import oshi.hardware.GlobalMemory;
 import oshi.hardware.GraphicsCard;
-import oshi.hardware.HardwareAbstractionLayer;
+import oshi.hardware.HWDiskStore;
 import oshi.software.os.*;
 
 abstract public class GetUserHardware {
@@ -51,5 +51,18 @@ abstract public class GetUserHardware {
         String osMaker = os.getManufacturer();
         
         return osFamily + " " + osMaker;
+    }
+    
+    public static int getTotalStorage() {
+        SystemInfo si = new SystemInfo();
+        FileSystem fs = si.getOperatingSystem().getFileSystem();
+        
+        long totalStorageBytes = 0;
+        for (HWDiskStore disk : si.getHardware().getDiskStores()) {
+            totalStorageBytes += disk.getSize();
+        }
+        double totalStorageGiB = totalStorageBytes / Math.pow(1024, 3);
+        
+        return (int) totalStorageGiB;
     }
 }
