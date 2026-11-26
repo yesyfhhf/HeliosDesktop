@@ -82,6 +82,17 @@ public class HeliosDesktop extends javax.swing.JFrame {
             System.getLogger(HeliosDesktop.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
         
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent e) {
+                clockThread.interrupt();
+                cpuThread.interrupt();
+                ramThread.interrupt();
+            }
+        });
+        
     }
     
 
