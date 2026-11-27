@@ -184,9 +184,11 @@ public class SystemInfoPage extends javax.swing.JFrame {
 
         jScrollPane1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(2, 99, 84), 1, true));
 
+        jTextArea1.setEditable(false);
         jTextArea1.setColumns(20);
+        jTextArea1.setFont(new java.awt.Font("FantasqueSansM Nerd Font Propo", 0, 13)); // NOI18N
         jTextArea1.setRows(5);
-        jTextArea1.setText("Information for PC Newbies:\n\n- Your Graphics Processing Unit (GPU) is essentially the powerhouse of your\ncomputer, it processes all of the graphics that appear on your screen\n- Your Central Processing Unit (CPU) is almost like the brain of your pc\n");
+        jTextArea1.setText("Information for PC Newbies:\n\n- Your Graphics Processing Unit (GPU) is essentially the powerhouse of your\ncomputer, it processes all of the graphics that appear on your screen\n- Your Central Processing Unit (CPU) is almost like the brain of your PC\nIt runs most of the general calculations on your computer.\n- Your Memory/Random Access Memory (RAM) is essentially like the short\nterm memory in your brain. It is what stores every process that is\nactively running.\n\n");
         jScrollPane1.setViewportView(jTextArea1);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);

@@ -303,9 +303,13 @@
           <SubComponents>
             <Component class="javax.swing.JTextArea" name="jTextArea1">
               <Properties>
+                <Property name="editable" type="boolean" value="false"/>
                 <Property name="columns" type="int" value="20"/>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                  <Font name="FantasqueSansM Nerd Font Propo" size="13" style="0"/>
+                </Property>
                 <Property name="rows" type="int" value="5"/>
-                <Property name="text" type="java.lang.String" value="Information for PC Newbies:&#xa;&#xa;- Your Graphics Processing Unit (GPU) is essentially the powerhouse of your&#xa;computer, it processes all of the graphics that appear on your screen&#xa;- Your Central Processing Unit (CPU) is almost like the brain of your pc&#xa;"/>
+                <Property name="text" type="java.lang.String" value="Information for PC Newbies:&#xa;&#xa;- Your Graphics Processing Unit (GPU) is essentially the powerhouse of your&#xa;computer, it processes all of the graphics that appear on your screen&#xa;- Your Central Processing Unit (CPU) is almost like the brain of your PC&#xa;It runs most of the general calculations on your computer.&#xa;- Your Memory/Random Access Memory (RAM) is essentially like the short&#xa;term memory in your brain. It is what stores every process that is&#xa;actively running.&#xa;&#xa;"/>
               </Properties>
             </Component>
           </SubComponents>

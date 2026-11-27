@@ -90,6 +90,7 @@ public class HeliosDesktop extends javax.swing.JFrame {
                 clockThread.interrupt();
                 cpuThread.interrupt();
                 ramThread.interrupt();
+                System.exit(0);
             }
         });
         
