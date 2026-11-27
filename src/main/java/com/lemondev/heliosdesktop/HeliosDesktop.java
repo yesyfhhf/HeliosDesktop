@@ -5,6 +5,7 @@ import com.lemondev.heliosdesktop.Pages.CodeEditor;
 import com.formdev.flatlaf.intellijthemes.FlatCarbonIJTheme;
 import com.lemondev.heliosdesktop.Objects.ToDoListItem;
 import com.lemondev.heliosdesktop.Pages.CommandPallete;
+import com.lemondev.heliosdesktop.Pages.PythonAutomator;
 import com.lemondev.heliosdesktop.Pages.SystemInfoPage;
 import com.lemondev.heliosdesktop.PopupPages.AddToDoItemPopup;
 import com.lemondev.heliosdesktop.PopupPages.RemoveToDoItemPopup;
@@ -131,6 +132,7 @@ public class HeliosDesktop extends javax.swing.JFrame {
         codeEditor = new javax.swing.JMenuItem();
         commandPallete = new javax.swing.JMenuItem();
         systemInfo = new javax.swing.JMenuItem();
+        pythonAuto = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -292,6 +294,10 @@ public class HeliosDesktop extends javax.swing.JFrame {
         systemInfo.addActionListener(this::systemInfoActionPerformed);
         pagesMenu.add(systemInfo);
 
+        pythonAuto.setText("Python Automator");
+        pythonAuto.addActionListener(this::pythonAutoActionPerformed);
+        pagesMenu.add(pythonAuto);
+
         menuBar.add(pagesMenu);
 
         setJMenuBar(menuBar);
@@ -357,6 +363,10 @@ public class HeliosDesktop extends javax.swing.JFrame {
         new RemoveToDoItemPopup().setVisible(true);
     }//GEN-LAST:event_removeToDoItemActionPerformed
 
+    private void pythonAutoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pythonAutoActionPerformed
+        new PythonAutomator().setVisible(true);
+    }//GEN-LAST:event_pythonAutoActionPerformed
+
     public static void addItemToList() {       
         ToDoListItem latestItem = toDoItems.get(toDoItems.size() - 1);
         model.addElement(latestItem);
@@ -406,6 +416,7 @@ public class HeliosDesktop extends javax.swing.JFrame {
     private javax.swing.JMenuBar menuBar;
     private javax.swing.JMenu newMenu;
     private javax.swing.JMenu pagesMenu;
+    private javax.swing.JMenuItem pythonAuto;
     private javax.swing.JMenu removeMenu;
     private javax.swing.JMenuItem removeToDoItem;
     private javax.swing.JMenu saveMenu;
