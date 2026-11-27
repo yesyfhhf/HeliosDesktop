@@ -7,6 +7,7 @@ import com.lemondev.heliosdesktop.Objects.ToDoListItem;
 import com.lemondev.heliosdesktop.Pages.CommandPallete;
 import com.lemondev.heliosdesktop.Pages.SystemInfoPage;
 import com.lemondev.heliosdesktop.PopupPages.AddToDoItemPopup;
+import com.lemondev.heliosdesktop.PopupPages.RemoveToDoItemPopup;
 import com.lemondev.heliosdesktop.Runnables.CPURunnable;
 import com.lemondev.heliosdesktop.Runnables.ClockRunnable;
 import com.lemondev.heliosdesktop.Runnables.MemoryRunnable;
@@ -18,6 +19,7 @@ import javax.imageio.ImageIO;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import javax.swing.DefaultListModel;
+import javax.swing.JList;
 import javax.swing.ListModel;
 
 public class HeliosDesktop extends javax.swing.JFrame {
@@ -31,7 +33,7 @@ public class HeliosDesktop extends javax.swing.JFrame {
     
     public static DefaultListModel<ToDoListItem> model = new DefaultListModel<>();
     
-    public ToDoListManager todomanage = new ToDoListManager();
+    public static ToDoListManager todomanage = new ToDoListManager();
 
 
     public HeliosDesktop() throws IOException {
@@ -118,6 +120,8 @@ public class HeliosDesktop extends javax.swing.JFrame {
         fileMenu = new javax.swing.JMenu();
         newMenu = new javax.swing.JMenu();
         toDoListMenuItem = new javax.swing.JMenuItem();
+        removeMenu = new javax.swing.JMenu();
+        removeToDoItem = new javax.swing.JMenuItem();
         saveMenu = new javax.swing.JMenu();
         saveMenuItem1 = new javax.swing.JMenuItem();
         editMenu = new javax.swing.JMenu();
@@ -247,6 +251,14 @@ public class HeliosDesktop extends javax.swing.JFrame {
 
         fileMenu.add(newMenu);
 
+        removeMenu.setText("Remove");
+
+        removeToDoItem.setText("To Do List Item");
+        removeToDoItem.addActionListener(this::removeToDoItemActionPerformed);
+        removeMenu.add(removeToDoItem);
+
+        fileMenu.add(removeMenu);
+
         saveMenu.setText("Save");
 
         saveMenuItem1.setText("Save To Do List");
@@ -341,11 +353,24 @@ public class HeliosDesktop extends javax.swing.JFrame {
         todomanage.save();
     }//GEN-LAST:event_saveMenuItem1ActionPerformed
 
+    private void removeToDoItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_removeToDoItemActionPerformed
+        new RemoveToDoItemPopup().setVisible(true);
+    }//GEN-LAST:event_removeToDoItemActionPerformed
+
     public static void addItemToList() {       
         ToDoListItem latestItem = toDoItems.get(toDoItems.size() - 1);
         model.addElement(latestItem);
     }
     
+    public static void removeSelectedItem(JList<ToDoListItem> list) {
+        int selectedIndex = list.getSelectedIndex();
+        if (selectedIndex != -1) {
+            model.remove(selectedIndex);
+            if (selectedIndex < toDoItems.size()) {
+                toDoItems.remove(selectedIndex);
+            }
+        }
+    }
     
     public static void main(String args[]) {
         
@@ -381,6 +406,8 @@ public class HeliosDesktop extends javax.swing.JFrame {
     private javax.swing.JMenuBar menuBar;
     private javax.swing.JMenu newMenu;
     private javax.swing.JMenu pagesMenu;
+    private javax.swing.JMenu removeMenu;
+    private javax.swing.JMenuItem removeToDoItem;
     private javax.swing.JMenu saveMenu;
     private javax.swing.JMenuItem saveMenuItem1;
     private javax.swing.JMenuItem systemInfo;

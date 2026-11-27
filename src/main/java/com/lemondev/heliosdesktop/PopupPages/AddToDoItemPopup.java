@@ -3,6 +3,7 @@ package com.lemondev.heliosdesktop.PopupPages;
 import com.formdev.flatlaf.intellijthemes.FlatCarbonIJTheme;
 import static com.lemondev.heliosdesktop.HeliosDesktop.addItemToList;
 import static com.lemondev.heliosdesktop.HeliosDesktop.toDoItems;
+import static com.lemondev.heliosdesktop.HeliosDesktop.todomanage;
 import com.lemondev.heliosdesktop.Objects.ToDoListItem;
 
 public class AddToDoItemPopup extends javax.swing.JFrame {
@@ -52,6 +53,7 @@ public class AddToDoItemPopup extends javax.swing.JFrame {
     private void addButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addButtonActionPerformed
         toDoItems.add(new ToDoListItem(addField.getText())); 
         addItemToList();
+        todomanage.save();
         dispose();
     }//GEN-LAST:event_addButtonActionPerformed
 
