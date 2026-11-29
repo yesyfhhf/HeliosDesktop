@@ -1,12 +1,16 @@
 package com.lemondev.heliosdesktop.Pages;
 
 import com.formdev.flatlaf.intellijthemes.FlatCarbonIJTheme;
+import com.lemondev.heliosdesktop.Services.AutomationManager;
+import java.io.IOException;
 import java.util.HashSet;
 import org.fife.ui.rsyntaxtextarea.SyntaxConstants;
 
 public class PythonAutomator extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PythonAutomator.class.getName());
+    
+    private AutomationManager manager = new AutomationManager();
 
     
     public PythonAutomator() {
@@ -20,6 +24,9 @@ public class PythonAutomator extends javax.swing.JFrame {
         pythonEditor.setTabsEmulated(true);
         pythonEditor.setTabSize(4);
         pythonEditor.setSyntaxEditingStyle(SyntaxConstants.SYNTAX_STYLE_PYTHON);
+        
+        
+        manager.load();
     }
     
     @SuppressWarnings("unchecked")
@@ -30,9 +37,10 @@ public class PythonAutomator extends javax.swing.JFrame {
         pythonEditor = new org.fife.ui.rsyntaxtextarea.RSyntaxTextArea();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
+        saveItem = new javax.swing.JMenuItem();
         jMenu2 = new javax.swing.JMenu();
-        jMenuItem1 = new javax.swing.JMenuItem();
         runItem = new javax.swing.JMenuItem();
+        exitItem = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -48,18 +56,25 @@ public class PythonAutomator extends javax.swing.JFrame {
         jScrollPane1.setViewportView(pythonEditor);
 
         jMenu1.setText("File");
+
+        saveItem.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_S, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        saveItem.setText("Save");
+        saveItem.addActionListener(this::saveItemActionPerformed);
+        jMenu1.add(saveItem);
+
         jMenuBar1.add(jMenu1);
 
         jMenu2.setText("Run");
 
-        jMenuItem1.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_K, java.awt.event.InputEvent.ALT_DOWN_MASK | java.awt.event.InputEvent.CTRL_DOWN_MASK));
-        jMenuItem1.setText("Run Program");
-        jMenu2.add(jMenuItem1);
-
-        runItem.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_SEMICOLON, java.awt.event.InputEvent.ALT_DOWN_MASK | java.awt.event.InputEvent.CTRL_DOWN_MASK));
-        runItem.setText("Exit Program");
+        runItem.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_K, java.awt.event.InputEvent.ALT_DOWN_MASK | java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        runItem.setText("Run Program");
         runItem.addActionListener(this::runItemActionPerformed);
         jMenu2.add(runItem);
+
+        exitItem.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_SEMICOLON, java.awt.event.InputEvent.ALT_DOWN_MASK | java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        exitItem.setText("Exit Program");
+        exitItem.addActionListener(this::exitItemActionPerformed);
+        jMenu2.add(exitItem);
 
         jMenuBar1.add(jMenu2);
 
@@ -85,8 +100,22 @@ public class PythonAutomator extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void exitItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_exitItemActionPerformed
+
+    }//GEN-LAST:event_exitItemActionPerformed
+
+    private void saveItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveItemActionPerformed
+        manager.save();
+    }//GEN-LAST:event_saveItemActionPerformed
+
     private void runItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_runItemActionPerformed
-        // TODO add your handling code here:
+        try {
+            System.out.println("Run button clicked");
+            manager.runAutomator();
+            System.out.println("Returned from runAutomator");
+        } catch (IOException ex) {
+            System.getLogger(PythonAutomator.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
     }//GEN-LAST:event_runItemActionPerformed
 
    
@@ -98,12 +127,13 @@ public class PythonAutomator extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JMenuItem exitItem;
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenu jMenu2;
     private javax.swing.JMenuBar jMenuBar1;
-    private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JScrollPane jScrollPane1;
-    private org.fife.ui.rsyntaxtextarea.RSyntaxTextArea pythonEditor;
+    public static org.fife.ui.rsyntaxtextarea.RSyntaxTextArea pythonEditor;
     private javax.swing.JMenuItem runItem;
+    private javax.swing.JMenuItem saveItem;
     // End of variables declaration//GEN-END:variables
 }

@@ -52,6 +52,11 @@
             <version>2.14.0</version>
             <type>jar</type>
         </dependency>
+        <dependency>
+            <groupId>org.jfree</groupId>
+            <artifactId>jfreechart</artifactId>
+            <version>1.5.6</version>
+        </dependency>
     </dependencies>
     <name>HeliosDesktop</name>
     <description>All in one desktop manager!</description>
