@@ -1,0 +1,72 @@
+package com.lemondev.heliosdesktop.Services;
+
+import static com.lemondev.heliosdesktop.Pages.PythonAutomator.pythonEditor;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.nio.file.Files;
+
+
+public class AutomationManager {
+   public void save() {
+       String home = System.getProperty("user.home");
+       
+       File heliosDirectory = new File(home, ".helios");
+       File pythonFile = new File(heliosDirectory, "auto.py");
+       
+       if (!heliosDirectory.exists() && !heliosDirectory.mkdir()) {
+           return;
+       }
+       
+       try (FileWriter writer = new FileWriter(pythonFile)) {
+           writer.write(pythonEditor.getText());
+       } catch (IOException ex) {
+           System.getLogger(AutomationManager.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+       }
+   }
+   
+   public void load() {
+       String home = System.getProperty("user.home");
+       
+       File heliosDirectory = new File(home, ".helios");
+       File pythonFile = new File(heliosDirectory, "auto.py");
+       
+       if (!pythonFile.exists()) {
+           pythonEditor.setText("");
+           return;
+       }
+       
+       try(FileReader reader = new FileReader(pythonFile)) {
+           String content = Files.readString(pythonFile.toPath());
+           pythonEditor.setText(content);
+       } catch (FileNotFoundException ex) {
+           System.getLogger(AutomationManager.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+       } catch (IOException ex) {
+           System.getLogger(AutomationManager.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+       }
+   }
+   
+   public void runAutomator() throws IOException {
+       String home = System.getProperty("user.home");
+       
+       File heliosDirectory = new File(home, ".helios");
+       File pythonFile = new File(heliosDirectory, "auto.py");
+       
+       if(!pythonFile.exists()) {
+           System.err.println("Python file not existing");
+           return;
+       }
+       
+       ProcessBuilder builder = new ProcessBuilder(
+        "python3",
+        "auto.py"
+       );
+       
+       builder.directory(heliosDirectory);
+       
+       Process process = builder.start();
+       System.out.println("Process executed...");
+   }
+}
