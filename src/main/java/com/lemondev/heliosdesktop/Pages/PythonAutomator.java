@@ -101,7 +101,7 @@ public class PythonAutomator extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void exitItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_exitItemActionPerformed
-
+        manager.stopAutomator();
     }//GEN-LAST:event_exitItemActionPerformed
 
     private void saveItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveItemActionPerformed

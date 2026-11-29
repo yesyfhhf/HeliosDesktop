@@ -6,11 +6,15 @@ import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.file.Files;
 
 
 public class AutomationManager {
-   public void save() {
+   
+    private Process process;
+    
+    public void save() {
        String home = System.getProperty("user.home");
        
        File heliosDirectory = new File(home, ".helios");
@@ -61,12 +65,24 @@ public class AutomationManager {
        
        ProcessBuilder builder = new ProcessBuilder(
         "python3",
-        "auto.py"
+        "auto.py"   
        );
        
        builder.directory(heliosDirectory);
        
-       Process process = builder.start();
+       process = builder.start();
+       InputStream output = process.getInputStream();
+       
        System.out.println("Process executed...");
+   }
+   
+   public void stopAutomator() {
+       if (!process.isAlive()) {
+           System.err.println("Process isn't running!");
+           return;
+       }
+       else if (process.isAlive()) {
+           process.destroy();
+       }   
    }
 }
