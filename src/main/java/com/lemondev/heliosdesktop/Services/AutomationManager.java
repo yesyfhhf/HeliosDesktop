@@ -1,16 +1,23 @@
 package com.lemondev.heliosdesktop.Services;
 
 import static com.lemondev.heliosdesktop.Pages.PythonAutomator.pythonEditor;
+import com.lemondev.heliosdesktop.PopupPages.ConsolePopup;
+import static com.lemondev.heliosdesktop.PopupPages.ConsolePopup.consoleText;
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.nio.file.Files;
 
 
 public class AutomationManager {
-   public void save() {
+   
+    public static Process process;
+    
+    public void save() {
        String home = System.getProperty("user.home");
        
        File heliosDirectory = new File(home, ".helios");
@@ -38,7 +45,7 @@ public class AutomationManager {
            return;
        }
        
-       try(FileReader reader = new FileReader(pythonFile)) {
+       try {
            String content = Files.readString(pythonFile.toPath());
            pythonEditor.setText(content);
        } catch (FileNotFoundException ex) {
@@ -61,12 +68,34 @@ public class AutomationManager {
        
        ProcessBuilder builder = new ProcessBuilder(
         "python3",
-        "auto.py"
+        "auto.py"   
        );
        
        builder.directory(heliosDirectory);
        
-       Process process = builder.start();
+       process = builder.start();
+       new ConsolePopup().setVisible(true);
+       builder.redirectErrorStream(true);
+       InputStream output = process.getInputStream();
+       
+       BufferedReader reader = new BufferedReader(new InputStreamReader(output));
+       
+       String line;
+       
+       while ((line = reader.readLine()) != null ) {
+           consoleText.append(line);
+       }
+       
        System.out.println("Process executed...");
+   }
+   
+   public void stopAutomator() {
+       if (!process.isAlive()) {
+           System.err.println("Process isn't running!");
+           return;
+       }
+       else if (process.isAlive()) {
+           process.destroy();
+       }   
    }
 }
