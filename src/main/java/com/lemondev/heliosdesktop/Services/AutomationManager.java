@@ -1,5 +1,6 @@
 package com.lemondev.heliosdesktop.Services;
 
+import static com.lemondev.heliosdesktop.Pages.PythonAutomator.manager;
 import static com.lemondev.heliosdesktop.Pages.PythonAutomator.pythonEditor;
 import com.lemondev.heliosdesktop.PopupPages.ConsolePopup;
 import static com.lemondev.heliosdesktop.PopupPages.ConsolePopup.consoleText;
@@ -11,6 +12,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.file.Files;
+import javax.swing.SwingUtilities;
 
 
 public class AutomationManager {
@@ -56,6 +58,7 @@ public class AutomationManager {
    }
    
    public void runAutomator() throws IOException {
+       manager.save();
        String home = System.getProperty("user.home");
        
        File heliosDirectory = new File(home, ".helios");
@@ -73,18 +76,21 @@ public class AutomationManager {
        
        builder.directory(heliosDirectory);
        
+       builder.redirectErrorStream(true);
        process = builder.start();
        new ConsolePopup().setVisible(true);
-       builder.redirectErrorStream(true);
        InputStream output = process.getInputStream();
        
        BufferedReader reader = new BufferedReader(new InputStreamReader(output));
        
        String line;
        
-       while ((line = reader.readLine()) != null ) {
-           consoleText.append(line);
-       }
+        while ((line = reader.readLine()) != null) {
+            String outputLine = line;
+            SwingUtilities.invokeLater(() ->
+                consoleText.append(outputLine + "\n")
+            );
+        }
        
        System.out.println("Process executed...");
    }

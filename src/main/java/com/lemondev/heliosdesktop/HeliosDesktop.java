@@ -116,6 +116,10 @@ public class HeliosDesktop extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         toDoListItem = new javax.swing.JList<>();
         jLabel3 = new javax.swing.JLabel();
+        jPanel4 = new javax.swing.JPanel();
+        pythonEditButton = new javax.swing.JButton();
+        commandPalleteButton = new javax.swing.JButton();
+        SystemInfoButton = new javax.swing.JButton();
         menuBar = new javax.swing.JMenuBar();
         fileMenu = new javax.swing.JMenu();
         newMenu = new javax.swing.JMenu();
@@ -160,11 +164,11 @@ public class HeliosDesktop extends javax.swing.JFrame {
                 .addGap(16, 16, 16))
         );
 
-        jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(2, 99, 84)));
+        jPanel1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(2, 99, 84), 1, true));
 
         jLabel1.setText("CPU Usage");
 
-        jPanel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(2, 99, 84)));
+        jPanel2.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(2, 99, 84), 1, true));
 
         loadLabel1.setFont(new java.awt.Font("MesloLGLDZ Nerd Font Propo", 0, 18)); // NOI18N
         loadLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -189,7 +193,7 @@ public class HeliosDesktop extends javax.swing.JFrame {
 
         jLabel2.setText("Ram Usage");
 
-        jPanel3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(2, 99, 84)));
+        jPanel3.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(2, 99, 84), 1, true));
 
         memoryLabel.setFont(new java.awt.Font("MesloLGLDZ Nerd Font Propo", 0, 18)); // NOI18N
         memoryLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -240,6 +244,44 @@ public class HeliosDesktop extends javax.swing.JFrame {
         jScrollPane1.setViewportView(toDoListItem);
 
         jLabel3.setText("To Do List");
+
+        jPanel4.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(2, 99, 84), 1, true));
+
+        pythonEditButton.setFont(new java.awt.Font("Hack", 0, 10)); // NOI18N
+        pythonEditButton.setText("</> Python Automator");
+        pythonEditButton.addActionListener(this::pythonEditButtonActionPerformed);
+
+        commandPalleteButton.setFont(new java.awt.Font("Hack", 0, 10)); // NOI18N
+        commandPalleteButton.setText(">_ Command Pallete");
+        commandPalleteButton.addActionListener(this::commandPalleteButtonActionPerformed);
+
+        SystemInfoButton.setFont(new java.awt.Font("Hack", 0, 10)); // NOI18N
+        SystemInfoButton.setText("[>_] System Info");
+        SystemInfoButton.addActionListener(this::SystemInfoButtonActionPerformed);
+
+        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
+        jPanel4.setLayout(jPanel4Layout);
+        jPanel4Layout.setHorizontalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(pythonEditButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(commandPalleteButton, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 179, Short.MAX_VALUE)
+                    .addComponent(SystemInfoButton, javax.swing.GroupLayout.DEFAULT_SIZE, 179, Short.MAX_VALUE))
+                .addContainerGap())
+        );
+        jPanel4Layout.setVerticalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(pythonEditButton, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(commandPalleteButton, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(SystemInfoButton, javax.swing.GroupLayout.DEFAULT_SIZE, 43, Short.MAX_VALUE)
+                .addContainerGap())
+        );
 
         fileMenu.setText("File");
 
@@ -310,7 +352,9 @@ public class HeliosDesktop extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(clockPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 391, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 192, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jScrollPane1)
                     .addComponent(jLabel3)
@@ -327,7 +371,9 @@ public class HeliosDesktop extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(calendarPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 197, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(calendarPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 197, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addComponent(jLabel3)
                         .addGap(2, 2, 2)
@@ -366,6 +412,18 @@ public class HeliosDesktop extends javax.swing.JFrame {
         new PythonAutomator().setVisible(true);
     }//GEN-LAST:event_pythonAutoActionPerformed
 
+    private void pythonEditButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pythonEditButtonActionPerformed
+        new PythonAutomator().setVisible(true);
+    }//GEN-LAST:event_pythonEditButtonActionPerformed
+
+    private void commandPalleteButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_commandPalleteButtonActionPerformed
+        new CommandPallete().setVisible(true);
+    }//GEN-LAST:event_commandPalleteButtonActionPerformed
+
+    private void SystemInfoButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SystemInfoButtonActionPerformed
+        new SystemInfoPage().setVisible(true);
+    }//GEN-LAST:event_SystemInfoButtonActionPerformed
+
     public static void addItemToList() {       
         ToDoListItem latestItem = toDoItems.get(toDoItems.size() - 1);
         model.addElement(latestItem);
@@ -397,10 +455,12 @@ public class HeliosDesktop extends javax.swing.JFrame {
     
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton SystemInfoButton;
     private se.alipsa.datepicker.CalendarPanel calendarPanel1;
     private javax.swing.JPanel clockPanel;
     private javax.swing.JMenuItem codeEditor;
     private javax.swing.JMenuItem commandPallete;
+    private javax.swing.JButton commandPalleteButton;
     private javax.swing.JMenu editMenu;
     private javax.swing.JMenu fileMenu;
     private javax.swing.JLabel jLabel1;
@@ -409,6 +469,7 @@ public class HeliosDesktop extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel4;
     private javax.swing.JScrollPane jScrollPane1;
     public static javax.swing.JLabel loadLabel1;
     public static javax.swing.JLabel memoryLabel;
@@ -416,6 +477,7 @@ public class HeliosDesktop extends javax.swing.JFrame {
     private javax.swing.JMenu newMenu;
     private javax.swing.JMenu pagesMenu;
     private javax.swing.JMenuItem pythonAuto;
+    private javax.swing.JButton pythonEditButton;
     private javax.swing.JMenu removeMenu;
     private javax.swing.JMenuItem removeToDoItem;
     private javax.swing.JMenu saveMenu;

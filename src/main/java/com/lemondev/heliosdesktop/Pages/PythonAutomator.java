@@ -10,7 +10,7 @@ public class PythonAutomator extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PythonAutomator.class.getName());
     
-    private AutomationManager manager = new AutomationManager();
+    public static AutomationManager manager = new AutomationManager();
 
     
     public PythonAutomator() {
