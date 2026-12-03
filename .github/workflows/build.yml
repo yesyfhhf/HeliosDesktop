@@ -1,0 +1,62 @@
+
+name: Build Helios
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Build for ${{ matrix.platform }}
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      matrix:
+        include:
+          - platform: Linux
+            os: ubuntu-latest
+            type: app-image
+
+          - platform: Windows
+            os: windows-latest
+            type: exe
+
+          - platform: macOS
+            os: macos-latest
+            type: app-image
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '27'
+          cache: maven
+
+      - name: Build Maven project
+        run: mvn --batch-mode clean package
+
+      - name: Package Helios
+        shell: bash
+        run: |
+          jpackage \
+            --type "${{ matrix.type }}" \
+            --name Helios \
+            --input target \
+            --main-jar HeliosDesktop-1.0-SNAPSHOT.jar \
+            --main-class com.lemondev.heliosdesktop.HeliosDesktop \
+            --app-version 1.0 \
+            --dest dist
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Helios-${{ matrix.platform }}
+          path: dist/
+          if-no-files-found: error
