@@ -43,7 +43,6 @@ public class ConsolePopup extends javax.swing.JFrame {
         consoleText.setColumns(20);
         consoleText.setForeground(new java.awt.Color(255, 255, 255));
         consoleText.setRows(5);
-        consoleText.setText("CONSOLE\n");
         jScrollPane1.setViewportView(consoleText);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
