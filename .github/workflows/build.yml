@@ -22,7 +22,7 @@ jobs:
 
           - platform: Windows
             os: windows-latest
-            type: exe
+            type: app-image
 
           - platform: macOS
             os: macos-latest
@@ -54,7 +54,20 @@ jobs:
             --app-version 1.0 \
             --dest dist
 
-      - name: Upload build artifact
+      - name: Zip macOS application
+        if: matrix.platform == 'macOS'
+        run: ditto -c -k --sequesterRsrc --keepParent dist/Helios.app dist/Helios-macOS.zip
+
+      - name: Upload macOS artifact
+        if: matrix.platform == 'macOS'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Helios-macOS
+          path: dist/Helios-macOS.zip
+          if-no-files-found: error
+
+      - name: Upload Linux and Windows artifacts
+        if: matrix.platform != 'macOS'
         uses: actions/upload-artifact@v4
         with:
           name: Helios-${{ matrix.platform }}
