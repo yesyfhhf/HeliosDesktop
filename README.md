@@ -1,4 +1,4 @@
-# Helios Desktop
+# HeliosDesktop
 
 HeliosDesktop is an all in one, desktop application that is essentially created to make your life easier. Whether you are a developer, hobbyist or general computer user, there is a good chance Helios has something for you.
 
