@@ -18,11 +18,15 @@ abstract public class GetUserHardware {
     }
     
     public static String getGPU2() {
-        List<GraphicsCard> cards = new SystemInfo().getHardware().getGraphicsCards();
-        if(cards.isEmpty()) {
-            return "No graphics cards found ):";
+        try {
+            List<GraphicsCard> cards = new SystemInfo().getHardware().getGraphicsCards();
+            if(cards.isEmpty()) {
+                return "No graphics cards found ):";
+            }
+            return cards.get(1).getName();
+        } catch (IndexOutOfBoundsException e) {
+            return "";
         }
-        return cards.get(1).getName();
     }
      
     public static String getCPU() {
